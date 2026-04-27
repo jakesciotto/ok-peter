@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import lottie from "lottie-web";
 
 const LOTTIE_URL =
   "https://uploads-ssl.webflow.com/6716e4894ae53ea4ee498c66/6716e4894ae53ea4ee498ca3_OK%20Peter%20Intro.json";
@@ -10,6 +9,7 @@ export function LottieIntro() {
   const containerRef = useRef(null);
   const [visible, setVisible] = useState(true);
   const [fadeOut, setFadeOut] = useState(false);
+  const dismissed = useRef(false);
 
   useEffect(() => {
     const played = sessionStorage.getItem("ok_peter_intro_played");
@@ -18,28 +18,37 @@ export function LottieIntro() {
       return;
     }
 
-    if (!containerRef.current) return;
-
-    const anim = lottie.loadAnimation({
-      container: containerRef.current,
-      renderer: "svg",
-      loop: false,
-      autoplay: true,
-      path: LOTTIE_URL,
-    });
-
     const dismiss = () => {
+      if (dismissed.current) return;
+      dismissed.current = true;
       setFadeOut(true);
       sessionStorage.setItem("ok_peter_intro_played", "1");
       setTimeout(() => setVisible(false), 1000);
     };
 
-    anim.addEventListener("complete", dismiss);
-
     const timeout = setTimeout(dismiss, 9000);
 
+    let anim;
+    import("lottie-web")
+      .then((lottie) => {
+        if (dismissed.current || !containerRef.current) return;
+        anim = lottie.default.loadAnimation({
+          container: containerRef.current,
+          renderer: "svg",
+          loop: false,
+          autoplay: true,
+          path: LOTTIE_URL,
+        });
+        anim.addEventListener("complete", dismiss);
+        anim.addEventListener("data_failed", dismiss);
+        anim.addEventListener("error", dismiss);
+      })
+      .catch(() => {
+        dismiss();
+      });
+
     return () => {
-      anim.destroy();
+      if (anim) anim.destroy();
       clearTimeout(timeout);
     };
   }, []);
