@@ -23,12 +23,6 @@ export function Nav() {
           >
             Work
           </Link>
-          <Link
-            href="#contact"
-            className="hover:opacity-70 transition-opacity"
-          >
-            Contact
-          </Link>
         </div>
       </div>
     </nav>
