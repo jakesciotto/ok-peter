@@ -2,10 +2,15 @@ import { google } from "googleapis";
 import { cacheLife } from "next/cache";
 
 function isConfigured() {
-  return (
-    process.env.GOOGLE_SERVICE_ACCOUNT_KEY &&
-    process.env.GOOGLE_DRIVE_FOLDER_ID
-  );
+  const key = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
+  const folderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
+  if (!key || !folderId || folderId.startsWith("PLACEHOLDER")) return false;
+  try {
+    const parsed = JSON.parse(key);
+    return Boolean(parsed.client_email && parsed.private_key);
+  } catch {
+    return false;
+  }
 }
 
 function getAuth() {
@@ -29,36 +34,40 @@ export async function getProjects() {
   cacheLife("hours");
 
   if (!isConfigured()) {
-    console.log("Google Drive not configured -- returning empty projects");
     return [];
   }
 
-  const drive = getDrive();
-  const rootFolderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
+  try {
+    const drive = getDrive();
+    const rootFolderId = process.env.GOOGLE_DRIVE_FOLDER_ID;
 
-  const res = await drive.files.list({
-    q: `'${rootFolderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`,
-    fields: "files(id, name, modifiedTime)",
-    orderBy: "modifiedTime desc",
-  });
+    const res = await drive.files.list({
+      q: `'${rootFolderId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`,
+      fields: "files(id, name, modifiedTime)",
+      orderBy: "modifiedTime desc",
+    });
 
-  const folders = res.data.files || [];
+    const folders = res.data.files || [];
 
-  const projects = await Promise.all(
-    folders.map(async (folder) => {
-      const images = await getProjectImages(folder.id);
-      const coverImageId = images.length > 0 ? images[0].id : "";
-      return {
-        slug: slugify(folder.name),
-        title: folder.name,
-        coverImageId,
-        modifiedTime: folder.modifiedTime,
-        folderId: folder.id,
-      };
-    })
-  );
+    const projects = await Promise.all(
+      folders.map(async (folder) => {
+        const images = await getProjectImages(folder.id);
+        const coverImageId = images.length > 0 ? images[0].id : "";
+        return {
+          slug: slugify(folder.name),
+          title: folder.name,
+          coverImageId,
+          modifiedTime: folder.modifiedTime,
+          folderId: folder.id,
+        };
+      })
+    );
 
-  return projects;
+    return projects;
+  } catch (err) {
+    console.error("Drive API error (getProjects):", err.message);
+    return [];
+  }
 }
 
 export async function getProject(slug) {
@@ -77,19 +86,24 @@ export async function getProjectImages(folderId) {
     return [];
   }
 
-  const drive = getDrive();
+  try {
+    const drive = getDrive();
 
-  const res = await drive.files.list({
-    q: `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`,
-    fields: "files(id, name, mimeType)",
-    orderBy: "name",
-  });
+    const res = await drive.files.list({
+      q: `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`,
+      fields: "files(id, name, mimeType)",
+      orderBy: "name",
+    });
 
-  return (res.data.files || []).map((file) => ({
-    id: file.id,
-    name: file.name,
-    mimeType: file.mimeType,
-  }));
+    return (res.data.files || []).map((file) => ({
+      id: file.id,
+      name: file.name,
+      mimeType: file.mimeType,
+    }));
+  } catch (err) {
+    console.error("Drive API error (getProjectImages):", err.message);
+    return [];
+  }
 }
 
 export function driveImageUrl(fileId) {

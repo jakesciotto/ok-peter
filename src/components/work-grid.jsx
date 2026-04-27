@@ -49,7 +49,7 @@ export function WorkGrid({ projects }) {
           className="group block opacity-0"
         >
           <div className="aspect-[4/3] relative overflow-hidden bg-white/5 mb-4">
-            {project.coverUrl && (
+            {project.coverUrl ? (
               <Image
                 src={project.coverUrl}
                 alt={project.title}
@@ -57,6 +57,12 @@ export function WorkGrid({ projects }) {
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-mono text-xs text-white/20 tracking-widest">
+                  NO_SIGNAL
+                </span>
+              </div>
             )}
           </div>
           <p className="font-mono text-sm tracking-widest text-white/70 group-hover:text-white transition-colors">

@@ -38,6 +38,16 @@ export function ProjectGallery({ images }) {
     };
   }, [images]);
 
+  if (images.length === 0) {
+    return (
+      <div className="py-24 text-center">
+        <p className="font-mono text-sm text-white/30 tracking-widest">
+          C:\ARCHIVE\EMPTY -- 0 FILES FOUND
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div ref={galleryRef} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {images.map((image, i) => (
