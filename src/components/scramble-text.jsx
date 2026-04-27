@@ -23,12 +23,12 @@ export function ScrambleText({
     el.textContent = "";
 
     gsap.to(el, {
-      duration: 2.5,
+      duration: 4,
       delay,
       text: {
         value: text,
         delimiter: "",
-        speed: 1.2,
+        speed: 0.8,
       },
       ease: "none",
       onUpdate: function () {
