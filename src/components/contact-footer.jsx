@@ -14,12 +14,6 @@ export function ContactFooter() {
           >
             @OK_PETER
           </a>
-          <a
-            href="mailto:hello@okpeter.com"
-            className="hover:opacity-70 transition-opacity"
-          >
-            hello@okpeter.com
-          </a>
         </div>
         <div className="mt-12 text-xs text-white/30 font-mono">
           OK_PETER / PHOTOGRAPHY &amp; BRAND DESIGN
