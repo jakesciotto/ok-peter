@@ -13,13 +13,13 @@ export default function Home() {
           <p className="font-accent text-sm sm:text-lg md:text-2xl font-600 tracking-[0.15em] sm:tracking-[0.3em] text-white/70">
             <ScrambleText
               text="PHOTOGRAPHY_&_DESIGN"
-              delay={1.5}
+              delay={0.5}
             />
           </p>
           <p className="font-accent text-sm sm:text-lg md:text-2xl font-600 tracking-[0.15em] sm:tracking-[0.3em] text-white/70">
             <ScrambleText
               text="ART_FOR_ARTISTS"
-              delay={3}
+              delay={1}
             />
           </p>
         </div>

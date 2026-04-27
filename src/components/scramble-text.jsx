@@ -15,34 +15,42 @@ export function ScrambleText({
   delay = 0,
 }) {
   const ref = useRef(null);
+  const frameCount = useRef(0);
 
   useEffect(() => {
     if (!ref.current) return;
 
     const el = ref.current;
-    el.textContent = "";
+    while (el.firstChild) el.removeChild(el.firstChild);
+    frameCount.current = 0;
 
     gsap.to(el, {
-      duration: 4,
+      duration: 20,
       delay,
       text: {
         value: text,
         delimiter: "",
-        speed: 0.8,
+        speed: 0.4,
       },
-      ease: "none",
+      ease: "power1.inOut",
       onUpdate: function () {
+        frameCount.current++;
         const progress = this.progress();
         const currentLength = Math.floor(progress * text.length);
-        const scrambled = text
-          .split("")
-          .map((char, i) => {
-            if (i < currentLength) return char;
-            if (char === " ") return " ";
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join("");
-        el.textContent = scrambled;
+        while (el.firstChild) el.removeChild(el.firstChild);
+        text.split("").forEach((char, i) => {
+          if (i < currentLength) {
+            el.appendChild(document.createTextNode(char));
+          } else if (char === " ") {
+            el.appendChild(document.createTextNode(" "));
+          } else {
+            const cycle = (frameCount.current + i * 3) % CHARS.length;
+            const span = document.createElement("span");
+            span.style.color = "#39ff14";
+            span.textContent = CHARS[cycle];
+            el.appendChild(span);
+          }
+        });
       },
     });
   }, [text, delay]);
