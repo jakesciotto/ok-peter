@@ -40,7 +40,7 @@ export function WorkGrid({ projects }) {
   }, [projects]);
 
   return (
-    <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
       {projects.map((project) => (
         <Link
           key={project.slug}
@@ -65,7 +65,7 @@ export function WorkGrid({ projects }) {
               </div>
             )}
           </div>
-          <p className="font-mono text-sm tracking-widest text-white/70 group-hover:text-white transition-colors">
+          <p className="font-mono text-xs sm:text-sm tracking-widest text-white/70 group-hover:text-white transition-colors">
             C:\ARCHIVE\{project.title.toUpperCase().replace(/\s+/g, "_")}
           </p>
         </Link>

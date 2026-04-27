@@ -23,8 +23,8 @@ export default async function WorkPage() {
       : PLACEHOLDER_PROJECTS;
 
   return (
-    <div className="pt-24 pb-16 px-6 max-w-7xl mx-auto">
-      <h1 className="font-display text-5xl sm:text-7xl font-800 tracking-wider mb-16">
+    <div className="pt-20 sm:pt-24 pb-12 sm:pb-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-800 tracking-wider mb-8 sm:mb-16">
         C:\ARCHIVE
       </h1>
       <WorkGrid projects={gridProjects} />
