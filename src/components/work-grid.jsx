@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,28 +14,25 @@ export function WorkGrid({ projects }) {
     if (!gridRef.current) return;
 
     const items = gridRef.current.querySelectorAll("[data-project]");
-
-    items.forEach((item) => {
-      gsap.fromTo(
-        item,
-        { opacity: 0, y: 40 },
-        {
+    const ctx = gsap.context(() => {
+      items.forEach((item, i) => {
+        gsap.set(item, { opacity: 0, y: 40 });
+        gsap.to(item, {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          ease: "power2.out",
+          duration: 0.9,
+          delay: i * 0.12,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: item,
-            start: "top 85%",
+            start: "top 90%",
             toggleActions: "play none none none",
           },
-        }
-      );
-    });
+        });
+      });
+    }, gridRef);
 
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
+    return () => ctx.revert();
   }, [projects]);
 
   return (
@@ -46,16 +42,15 @@ export function WorkGrid({ projects }) {
           key={project.slug}
           href={`/work/${project.slug}`}
           data-project
-          className="group block opacity-0"
+          className="group block"
         >
-          <div className="aspect-[4/3] relative overflow-hidden bg-white/5 mb-4">
+          <div className="aspect-[4/3] relative overflow-hidden bg-white/5 mb-4 rounded-sm transition-shadow duration-700 ease-[var(--ease-smooth)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.06)]">
             {project.coverUrl ? (
-              <Image
+              <img
                 src={project.coverUrl}
                 alt={project.title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105"
+                loading="lazy"
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -65,7 +60,7 @@ export function WorkGrid({ projects }) {
               </div>
             )}
           </div>
-          <p className="font-mono text-xs sm:text-sm tracking-widest text-white/70 group-hover:text-white transition-colors">
+          <p className="font-mono text-xs sm:text-sm tracking-widest text-white/50 group-hover:text-white transition-colors duration-500 ease-[var(--ease-smooth)]">
             C:\ARCHIVE\{project.title.toUpperCase().replace(/\s+/g, "_")}
           </p>
         </Link>

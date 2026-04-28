@@ -25,8 +25,12 @@ function getDrive() {
   return google.drive({ version: "v3", auth: getAuth() });
 }
 
+function cleanName(name) {
+  return name.replace(/^C:\\/, "");
+}
+
 function slugify(name) {
-  return name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  return cleanName(name).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
 }
 
 export async function getProjects() {
@@ -55,7 +59,7 @@ export async function getProjects() {
         const coverImageId = images.length > 0 ? images[0].id : "";
         return {
           slug: slugify(folder.name),
-          title: folder.name,
+          title: cleanName(folder.name),
           coverImageId,
           modifiedTime: folder.modifiedTime,
           folderId: folder.id,
@@ -107,5 +111,5 @@ export async function getProjectImages(folderId) {
 }
 
 export function driveImageUrl(fileId) {
-  return `https://lh3.googleusercontent.com/d/${fileId}`;
+  return `/api/image/${fileId}`;
 }

@@ -3,6 +3,7 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -35,4 +36,42 @@ body::before {
 ::selection {
   background: #2563eb;
   color: #ffffff;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s var(--ease-smooth) both;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.8s var(--ease-smooth) both;
+}
+
+.hover-glow {
+  transition: all 0.4s var(--ease-smooth);
+}
+
+.hover-glow:hover {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
