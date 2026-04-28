@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,7 +38,7 @@ export function WorkGrid({ projects }) {
 
   return (
     <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
-      {projects.map((project) => (
+      {projects.map((project, i) => (
         <Link
           key={project.slug}
           href={`/work/${project.slug}`}
@@ -46,11 +47,15 @@ export function WorkGrid({ projects }) {
         >
           <div className="aspect-[4/3] relative overflow-hidden bg-white/5 mb-4 rounded-sm transition-shadow duration-700 ease-[var(--ease-smooth)] group-hover:shadow-[0_0_30px_rgba(255,255,255,0.06)]">
             {project.coverUrl ? (
-              <img
+              <Image
                 src={project.coverUrl}
                 alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105"
-                loading="lazy"
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105 pointer-events-none"
+                priority={i < 3}
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">

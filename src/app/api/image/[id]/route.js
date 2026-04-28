@@ -1,34 +1,37 @@
 import { google } from "googleapis";
 
-function getAuth() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_KEY);
-  return new google.auth.GoogleAuth({
-    credentials,
-    scopes: ["https://www.googleapis.com/auth/drive.readonly"],
-  });
-}
+const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_KEY);
+const auth = new google.auth.GoogleAuth({
+  credentials,
+  scopes: ["https://www.googleapis.com/auth/drive.readonly"],
+});
+const drive = google.drive({ version: "v3", auth });
 
 export async function GET(request, { params }) {
   const { id } = await params;
 
   try {
-    const drive = google.drive({ version: "v3", auth: getAuth() });
     const res = await drive.files.get(
       { fileId: id, alt: "media" },
       { responseType: "stream" }
     );
 
     const contentType = res.headers["content-type"] || "image/jpeg";
-    const chunks = [];
-    for await (const chunk of res.data) {
-      chunks.push(chunk);
-    }
-    const buffer = Buffer.concat(chunks);
 
-    return new Response(buffer, {
+    const stream = new ReadableStream({
+      start(controller) {
+        res.data.on("data", (chunk) => controller.enqueue(chunk));
+        res.data.on("end", () => controller.close());
+        res.data.on("error", (err) => controller.error(err));
+      },
+    });
+
+    return new Response(stream, {
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
+        "Content-Disposition": "inline",
+        "Cache-Control":
+          "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
       },
     });
   } catch {

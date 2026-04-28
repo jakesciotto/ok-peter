@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -92,11 +93,15 @@ export function ProjectGallery({ images }) {
               onClick={() => openLightbox(i)}
               className="relative aspect-[3/2] overflow-hidden bg-white/5 w-full cursor-pointer group rounded-sm"
             >
-              <img
+              <Image
                 src={image.url}
                 alt={image.alt}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105"
-                loading={i < 2 ? "eager" : "lazy"}
+                fill
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105 pointer-events-none"
+                priority={i < 2}
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
               />
             </button>
           </div>
@@ -127,6 +132,8 @@ export function ProjectGallery({ images }) {
             src={images[lightboxIndex].url}
             alt={images[lightboxIndex].alt}
             className="max-h-[90vh] max-w-[90vw] object-contain"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
             onClick={(e) => e.stopPropagation()}
             style={{
               opacity: lightboxVisible ? 1 : 0,

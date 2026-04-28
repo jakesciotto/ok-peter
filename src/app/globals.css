@@ -33,6 +33,12 @@ body::before {
   -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
 }
 
+img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 ::selection {
   background: #2563eb;
   color: #ffffff;
