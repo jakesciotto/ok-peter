@@ -44,7 +44,7 @@ export function ContactFooter() {
             href="https://instagram.com/ok_peter"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover-glow relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-white after:transition-all after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:w-full"
+            className="hover-glow relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100"
           >
             @OK_PETER
           </a>
