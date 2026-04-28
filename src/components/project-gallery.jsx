@@ -78,7 +78,7 @@ export function ProjectGallery({ images }) {
     return (
       <div className="py-24 text-center">
         <p className="font-mono text-sm text-white/30 tracking-widest">
-          C:\ARCHIVE\EMPTY -- 0 FILES FOUND
+          C:\WORK\EMPTY -- 0 FILES FOUND
         </p>
       </div>
     );

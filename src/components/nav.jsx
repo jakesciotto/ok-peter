@@ -39,10 +39,22 @@ export function Nav() {
             Home
           </Link>
           <Link
+            href="/about"
+            className="hover-glow relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100"
+          >
+            About
+          </Link>
+          <Link
             href="/work"
             className="hover-glow relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100"
           >
             Work
+          </Link>
+          <Link
+            href="/contact"
+            className="hover-glow relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100"
+          >
+            Contact
           </Link>
         </div>
       </div>

@@ -41,7 +41,7 @@ export function WorkGrid({ projects }) {
       {projects.map((project, i) => (
         <Link
           key={project.slug}
-          href={`/work/${project.slug}`}
+          href={project.href || `/work/${project.slug}`}
           data-project
           className="group block"
         >
@@ -66,7 +66,7 @@ export function WorkGrid({ projects }) {
             )}
           </div>
           <p className="font-mono text-xs sm:text-sm tracking-widest text-white/50 group-hover:text-white transition-colors duration-500 ease-[var(--ease-smooth)]">
-            C:\ARCHIVE\{project.title.toUpperCase().replace(/\s+/g, "_")}
+            {project.title.toUpperCase().replace(/\s+/g, "_")}\
           </p>
         </Link>
       ))}
