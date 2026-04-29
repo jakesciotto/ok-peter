@@ -6,17 +6,14 @@ export default function AboutPage() {
       </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-        <div
-          className="animate-fade-in-up"
-          style={{ animationDelay: "0.1s" }}
-        >
+        <div className="animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           <h2 className="font-display text-2xl sm:text-3xl font-800 tracking-wider mb-4">
             BIO
           </h2>
           <p className="font-mono text-sm leading-relaxed text-white/70">
-            [Placeholder -- bio copy goes here. A few sentences about Peter,
-            his background, what drives his creative work, and how he
-            approaches photography and design.]
+            Peter is an Atlanta-based photographer and creative director
+            specializing in conceptual portraiture, editorial photography, and
+            visual storytelling for musicians, artists, and brands.
           </p>
         </div>
 
@@ -28,9 +25,7 @@ export default function AboutPage() {
             <h2 className="font-display text-2xl sm:text-3xl font-800 tracking-wider mb-4">
               LOCATION
             </h2>
-            <p className="font-mono text-sm text-white/70">
-              Atlanta, GA
-            </p>
+            <p className="font-mono text-sm text-white/70">Atlanta, GA</p>
           </div>
 
           <div>
@@ -38,9 +33,11 @@ export default function AboutPage() {
               SERVICES
             </h2>
             <ul className="font-mono text-sm text-white/70 space-y-2">
-              <li>[Placeholder -- service description]</li>
-              <li>[Placeholder -- service description]</li>
-              <li>[Placeholder -- service description]</li>
+              <li>Portrait & Editorial Photography</li>
+              <li>Creative Direction</li>
+              <li>Concept Design</li>
+              <li>Music Video & Live Performance Photography</li>
+              <li>Conceptual Series Photography</li>
             </ul>
           </div>
         </div>

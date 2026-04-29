@@ -1,12 +1,6 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
-  },
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request) {
   try {
@@ -26,8 +20,8 @@ export async function POST(request) {
       );
     }
 
-    await transporter.sendMail({
-      from: `"OK_PETER Contact" <${process.env.GMAIL_USER}>`,
+    await resend.emails.send({
+      from: "OK_PETER Contact <contact@okpeter.media>",
       to: "okpeter.media@gmail.com",
       replyTo: email,
       subject: `New message from ${name}`,
